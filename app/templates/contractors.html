@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Contractors & Assignments</h2>
+
+  <section>
+    <h4>Add Contractor</h4>
+    <form action="{{ url_for('add_contractor') }}" method="post">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="text" name="expertise" placeholder="Expertise">
+      <input type="text" name="contact" placeholder="Contact Info">
+      <input type="text" name="license_no" placeholder="License No">
+      <button type="submit">Add Contractor</button>
+    </form>
+  </section>
+
+  <section>
+    <h4>Add Assignment</h4>
+    <form action="{{ url_for('add_assignment') }}" method="post">
+      <select name="contractor_id" required>
+        <option value="">Select Contractor</option>
+        {% for c in contractors %}
+          <option value="{{ c[0] }}">{{ c[1] }}</option>
+        {% endfor %}
+      </select>
+      <select name="activity_id" required>
+        <option value="">Select Activity</option>
+        {% for act in activities %}
+          <option value="{{ act[0] }}">{{ act[1] }}</option>
+        {% endfor %}
+      </select>
+      <input type="text" name="role" placeholder="Role">
+      <input type="number" name="hours_worked" placeholder="Hours Worked">
+      <input type="number" step="0.01" name="payment_amount" placeholder="Payment Amount">
+      <button type="submit">Add Assignment</button>
+    </form>
+  </section>
+
+  <section>
+    <h4>Existing Contractors</h4>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Expertise</th><th>Contact</th><th>License</th></tr>
+      {% for c in contractors %}
+        <tr>
+          <td>{{ c[0] }}</td>
+          <td>{{ c[1] }}</td>
+          <td>{{ c[2] }}</td>
+          <td>{{ c[3] }}</td>
+          <td>{{ c[4] }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No contractors</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  <section>
+    <h4>Assignments</h4>
+    <table>
+      <tr><th>ID</th><th>Contractor ID</th><th>Activity ID</th><th>Role</th><th>Hours</th><th>Payment</th><th>Action</th></tr>
+      {% for a in assignments %}
+        <tr>
+          <td>{{ a[0] }}</td>
+          <td>{{ a[1] }}</td>
+          <td>{{ a[2] }}</td>
+          <td>{{ a[3] }}</td>
+          <td>{{ a[4] }}</td>
+          <td>{{ a[5] }}</td>
+          <td>
+            <form action="{{ url_for('delete_assignment', assignment_id=a[0]) }}" method="post" style="display:inline">
+              <button type="submit" onclick="return confirm('Delete assignment?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7">No assignments</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+{% endblock %}

@@ -1,0 +1,18 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.table th {
+    background-color: #343a40;
+    color: white;
+}
+
+footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}

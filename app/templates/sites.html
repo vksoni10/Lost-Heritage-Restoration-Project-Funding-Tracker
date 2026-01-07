@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Heritage Sites</h3>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead class="table-primary">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Ownership</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in sites %}
+              <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>{{ s[2] }}</td>
+                <td>{{ s[5] or '' }}</td>
+                <td>
+                  <a class="btn btn-sm btn-outline-primary" href="{{ url_for('site_detail', site_id=s[0]) }}">View</a>
+                  <form action="{{ url_for('delete_site', site_id=s[0]) }}" method="post" style="display:inline">
+                    <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete site?')">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}
+              <tr><td colspan="5" class="text-center p-3">No sites found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Add Site</h5>
+        <form action="{{ url_for('add_site') }}" method="post">
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input name="name" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Location</label>
+            <input name="location" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Year Built</label>
+            <input type="number" name="year_built" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Ownership Type</label>
+            <select name="ownership_type" class="form-select">
+              <option value="">Select</option>
+              <option>Government</option>
+              <option>Private</option>
+              <option>Trust</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Historical Significance</label>
+            <textarea name="historical_significance" class="form-control" rows="3"></textarea>
+          </div>
+          <button class="btn btn-success w-100">Add Site</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

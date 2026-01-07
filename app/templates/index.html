@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Projects</h5>
+        <p class="card-text display-6">{{ projects|length }}</p>
+        <a href="{{ url_for('projects') }}" class="btn btn-primary">View Projects</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Heritage Sites</h5>
+        <p class="card-text display-6">{{ sites|length }}</p>
+        <a href="{{ url_for('sites') }}" class="btn btn-primary">View Sites</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4">
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Quick Queries</h5>
+    <p>Use <a href="{{ url_for('run_queries') }}">Run Demo Queries</a> to show examples of complex SQL (GROUP BY, JOINs, HAVING).</p>
+    {% if query_results %}
+      <pre class="small bg-light p-3">{{ query_results }}</pre>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

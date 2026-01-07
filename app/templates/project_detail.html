@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Project: {{ project[2] if project else 'Unknown' }}</h3>
+  <a class="btn btn-secondary" href="{{ url_for('projects') }}">Back to Projects</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        {% if project %}
+          <p><strong>Site ID:</strong> {{ project[1] }}</p>
+          <p><strong>Status:</strong> {{ project[5] }}</p>
+          <p><strong>Total Budget:</strong> {{ project[6] }}</p>
+          <p><strong>Manager ID:</strong> {{ project[7] }}</p>
+          <p><strong>Completion:</strong> {{ completion }}%</p>
+        {% else %}
+          <p>Project not found.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Activities</h5>
+        <table class="table table-striped">
+          <thead class="table-light">
+            <tr><th>ID</th><th>Description</th><th>Start</th><th>End</th><th>Est Cost</th><th>Actual</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {% for a in activities %}
+              <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+                <td>{{ a[4] }}</td>
+                <td>{{ a[5] }}</td>
+                <td>{{ a[6] }}</td>
+                <td>{{ a[7] }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="7" class="text-center p-3">No activities.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h5 class="card-title">Funding</h5>
+        <table class="table">
+          <thead class="table-light">
+            <tr><th>ID</th><th>Amount</th><th>Date</th><th>Source</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            {% for f in funding %}
+              <tr>
+                <td>{{ f[0] }}</td>
+                <td>{{ f[1] }}</td>
+                <td>{{ f[2] }}</td>
+                <td>{{ f[4] }}</td>
+                <td>{{ f[3] }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="5" class="text-center p-3">No funding recorded.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Add Funding</h5>
+        <form action="{{ url_for('add_funding') }}" method="post">
+          <input type="hidden" name="project_id" value="{{ project[0] }}">
+          <div class="mb-2">
+            <label class="form-label">Source</label>
+            <select name="source_id" class="form-select" required>
+              {% for s in sources %}
+                <option value="{{ s[0] }}">{{ s[1] }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Amount</label>
+            <input name="amount" type="number" step="0.01" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Purpose</label>
+            <input name="purpose" class="form-control">
+          </div>
+          <button class="btn btn-success w-100">Record Funding</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card mt-3 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Quick Actions</h6>
+        <a class="btn btn-outline-primary w-100 mb-2" href="{{ url_for('activities') }}">Manage Activities</a>
+        <a class="btn btn-outline-secondary w-100" href="{{ url_for('contractors') }}">Manage Contractors</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
